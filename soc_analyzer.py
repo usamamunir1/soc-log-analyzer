@@ -69,7 +69,7 @@ def analyze_log(path):
         if count >= BRUTE_FORCE_THRESHOLD:
             print(
                 f"[ALERT] Possible brute-force attack from {ip} "
-                f"— {count} failed logins"
+                f", {count} failed logins"
             )
 
     for alert in success_after_failure_alerts:
