@@ -1,13 +1,13 @@
-# SOC Log Analyzer — Concepts & Logic
+# SOC Log Analyzer, Concepts & Logic
 
 ## Core Concept: Logs = Saboot (Evidence)
-Har server har login attempt ko log file mein likhta hai. Attacker jab password guess karta hai to woh apne peeche nishan chor jata hai — failed login lines. SOC analyst ka kaam in nishanon ko parh kar attack pehchanna hai.
+Har server har login attempt ko log file mein likhta hai. Attacker jab password guess karta hai to woh apne peeche nishan chor jata hai, failed login lines. SOC analyst ka kaam in nishanon ko parh kar attack pehchanna hai.
 
 ## Concept 1: Brute-Force Attack
 Attacker ek hi account par hazaron passwords try karta hai. Nishani: ek hi IP se boht saare "Failed password" events, aksar admin/root jaise usernames par.
 
 ## Concept 2: Threshold-Based Detection
-Har failed login attack nahi hota — insaan bhi password bhool sakta hai. Is liye rule hai: 5+ failures = alert. Yeh SOC ki sab se basic detection logic hai, SIEM rules bhi isi tarah bante hain.
+Har failed login attack nahi hota, insaan bhi password bhool sakta hai. Is liye rule hai: 5+ failures = alert. Yeh SOC ki sab se basic detection logic hai, SIEM rules bhi isi tarah bante hain.
 
 ## Concept 3: Success After Failures = Possible Compromise
 Agar failures ke baad usi IP se login success ho jaye to matlab attacker ko sahi password mil gaya. Yeh high-severity alert hai.
@@ -32,4 +32,4 @@ Log lines unstructured text hoti hain. Regex pattern se hum IP address aur usern
 - MITRE ATT&CK mein yeh technique hai: T1110 Brute Force
 
 ## Interview mein kaise explain karein?
-"Maine ek Python-based SOC log analyzer banaya jo SSH authentication logs parse karke brute-force attacks detect karta hai. Yeh threshold-based detection use karta hai — 5 se zyada failed logins par alert — aur successful login after failures ko high severity flag karta hai, jo possible account compromise indicate karta hai."
+"Maine ek Python-based SOC log analyzer banaya jo SSH authentication logs parse karke brute-force attacks detect karta hai. Yeh threshold-based detection use karta hai, 5 se zyada failed logins par alert, aur successful login after failures ko high severity flag karta hai, jo possible account compromise indicate karta hai."
